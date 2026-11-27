@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Amalia</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f3b2d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Amalia">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #1f3b2d; }
+  body { height: 100dvh; overflow: hidden; padding: env(safe-area-inset-top) 0 0 0; box-sizing: border-box; }
+  #amalia { position: absolute; inset: env(safe-area-inset-top) 0 0 0; width: 100%; height: calc(100dvh - env(safe-area-inset-top)); border: 0; background: #eef2ee; }
+  #splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #145c3a, #1f7a4d 55%, #1d6fa5); color: #fff;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transition: opacity .4s; z-index: 2; }
+  #splash img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #splash h1 { font-size: 22px; margin: 18px 0 6px; font-weight: 600; }
+  #splash p { margin: 0; opacity: .8; font-size: 14px; }
+  #ayuda { display: none; margin-top: 22px; text-align: center; font-size: 14px; max-width: 280px; line-height: 1.5; }
+  #ayuda a { display: inline-block; margin-top: 10px; background: #fff; color: #1f7a4d; padding: 10px 18px; border-radius: 22px;
+             text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-192.png" alt="">
+  <h1>Amalia</h1>
+  <p>Despertando…</p>
+  <div id="ayuda">
+    Si no carga, inicia sesión con tu cuenta personal de Google y vuelve a abrir la app.<br>
+    <a id="abrir" href="#" target="_blank" rel="noopener">Abrir Amalia en el navegador</a>
+  </div>
+</div>
+<iframe id="amalia" title="Amalia" allow="microphone; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<script>
+  // Web app de Amalia (Apps Script, acceso "Solo yo": solo responde a tu cuenta de Google).
+  const AMALIA_URL = 'https://script.google.com/macros/s/AKfycbyjRBWdTVKldUjx7O0C8598qUJ9ZUughaGRT0_4AcEpg6Bj3iTTqY1SBA1Gw4WtZXM4/exec';
+  const marco = document.getElementById('amalia');
+  const splash = document.getElementById('splash');
+  document.getElementById('abrir').href = AMALIA_URL;
+  marco.addEventListener('load', () => { splash.style.opacity = '0'; setTimeout(() => splash.remove(), 450); });
+  marco.src = AMALIA_URL;
+  setTimeout(() => { const a = document.getElementById('ayuda'); if (a && document.body.contains(splash)) a.style.display = 'block'; }, 8000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

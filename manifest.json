@@ -1,0 +1,17 @@
+{
+  "name": "Amalia - Arcanet",
+  "short_name": "Amalia",
+  "description": "Asistente personal de Topo · Proyecto Arkansas · Pebble 1",
+  "lang": "es-CL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f3b2d",
+  "theme_color": "#1f3b2d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
